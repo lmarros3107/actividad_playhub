@@ -3,40 +3,44 @@
 
 {% block content %}
 <div class="card">
+    <h2>Listado de juegos</h2>
 
-<h2>Listado de juegos</h2>
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">&laquo; Primera</a>
+                <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+            {% endif %}
 
-<p class="muted">Crear, editar y borrar juegos.</p>
+            <span class="current">
+                Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}.
+            </span>
 
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">Última &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
 
-<ul class="list">
+    <p class="muted">Crear, editar y borrar juegos.</p>
+
+    <ul class="list">
         {% for juego in juegos %}
+            <li>
+                <div>
+                    <strong>{{ juego.titulo }}</strong>
+                    <span class="muted"> — {{ juego.precio|floatformat:2 }} €</span>
+                </div>
 
-<li>
-
-<div>
-
-<strong>{{ juego.titulo }}</strong>
-
-<span class="muted"> — {{ juego.precio }} €</span>
-
-</div>
-
-
-<div class="actions">
-
-<a class="btn" href="{% url 'juegos:juego_update' juego.pk %}">Editar</a>
-
-<a class="btn danger" href="{% url 'juegos:juego_delete' juego.pk %}">Borrar</a>
-
-</div>
-
-</li>
+                <div class="actions">
+                    <a class="btn btn-primary" href="{% url 'juegos:juego_update' juego.pk %}">Editar</a>
+                    <a class=" btn btn danger" href="{% url 'juegos:juego_delete' juego.pk %}">Borrar</a>
+                </div>
+            </li>
         {% empty %}
-
-<li>No hay juegos todavía.</li>
+            <li>No hay juegos todavía.</li>
         {% endfor %}
-
-</ul>
+    </ul>
 </div>
 {% endblock %}

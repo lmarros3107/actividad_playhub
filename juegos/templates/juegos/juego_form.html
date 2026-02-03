@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="card">
-    {% if modo == "crear" %}
+    {% if accion == "crear" %}
     
 <h2>Crear juego</h2>
     {% else %}
@@ -15,7 +15,6 @@
 <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-
         
 <div class="actions">
             

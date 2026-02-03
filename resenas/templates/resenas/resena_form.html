@@ -3,12 +3,12 @@
 
 {% block content %}
 <div class="card">
-    {% if modo == "crear" %}
+    {% if accion == "crear" %}
     
-<h2>Crear reseña</h2>
+        <h2>Crear reseña</h2>
     {% else %}
     
-<h2>Editar reseña: {{ resena.usuario_username }} — {{ resena.juego_titulo }}</h2>
+        <h2>Editar reseña: {{ resena.usuario_username }} — {{ resena.juego_titulo }}</h2>
     {% endif %}
 
 

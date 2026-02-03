@@ -7,7 +7,7 @@
 
 <title>{% block title %}Reseñas{% endblock %}</title>
 
-<link rel="stylesheet" href="{% static 'resenas/css/styles.css' %}">
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
 
@@ -16,10 +16,15 @@
 <div class="container">
 
 {% if resena %}
-    <a class="brand" href="{% url 'resenas:resena_details' resena.pk %}">Detalles de las reseñas</a>
+    <a class="brand" href="{% url 'resenas:resena_details' resena.pk %}">
+        Detalle de la reseña
+    </a>
 {% else %}
-    <a class="brand" href="{% url 'resenas:resena_list' %}">Lista de reseñas</a>
+    <a class="brand" href="{% url 'resenas:resena_list' %}">
+        Lista de reseñas
+    </a>
 {% endif %}
+
 
 <div class="actions">
     <a class="btn primary" href="{% url 'resenas:resena_create' %}">Nueva reseña</a>

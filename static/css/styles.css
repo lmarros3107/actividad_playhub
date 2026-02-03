@@ -1,0 +1,217 @@
+:root {
+    color-scheme: dark;
+
+    --bg-main: #020617;
+    --bg-card: #020617;
+    --bg-nav: #020617;
+
+    --matrix: #00ff9c;        /* verde Matrix */
+    --matrix-soft: #00c27a;
+    --danger: #ef4444;
+
+    --text-main: #e5ffe7;
+    --text-muted: #6ee7b7;
+
+    --border: #064e3b;
+    --glow: 0 0 14px rgba(0, 255, 156, 0.55);
+}
+
+/* ===== BASE ===== */
+
+body {
+    font-family: "JetBrains Mono", system-ui, monospace;
+    margin: 0;
+    background:
+        radial-gradient(circle at top, #022c22 0%, #020617 55%);
+    color: var(--text-main);
+}
+
+/* ===== CONTAINER ===== */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* ===== NAV ===== */
+
+.nav {
+    background: linear-gradient(90deg, #020617, #022c22);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 0 25px rgba(0, 255, 156, 0.15);
+}
+
+.nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    text-decoration: none;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--matrix);
+    text-transform: uppercase;
+    text-shadow:
+        0 0 6px rgba(0, 255, 156, 0.8),
+        0 0 18px rgba(0, 255, 156, 0.4);
+}
+
+/* ===== CARDS ===== */
+
+.card {
+    background:
+        linear-gradient(180deg, #020617, #020617),
+        repeating-linear-gradient(
+            180deg,
+            rgba(0, 255, 156, 0.03),
+            rgba(0, 255, 156, 0.03) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow:
+        0 0 20px rgba(0, 255, 156, 0.08),
+        inset 0 0 0 1px rgba(0, 255, 255, 0.02);
+}
+
+/* ===== ACTIONS ===== */
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ===== BUTTONS ===== */
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #020617;
+    color: var(--matrix);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow);
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, var(--matrix), var(--matrix-soft));
+    color: #020617;
+    border-color: transparent;
+}
+
+.btn.primary:hover {
+    box-shadow: 0 0 22px rgba(0, 255, 156, 0.8);
+}
+
+.btn.danger {
+    background: linear-gradient(135deg, #ef4444, #7f1d1d);
+    color: white;
+    border-color: transparent;
+}
+
+/* ===== LISTAS ===== */
+
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+}
+
+.list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.list li:hover {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 255, 156, 0.06),
+        transparent
+    );
+}
+
+/* ===== TEXT ===== */
+
+.muted {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ===== MESSAGES ===== */
+
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.messages li {
+    background: #020617;
+    border: 1px solid var(--matrix);
+    color: var(--matrix);
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow:
+        0 0 12px rgba(0, 255, 156, 0.4),
+        inset 0 0 10px rgba(0, 255, 156, 0.05);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+/* ===== FORMS ===== */
+
+form p {
+    margin: 14px 0;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #020617;
+    color: var(--text-main);
+    box-sizing: border-box;
+    font-family: "JetBrains Mono", monospace;
+    transition: all 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--matrix);
+    box-shadow: var(--glow);
+}
+
+/* ===== ERRORS ===== */
+
+.errorlist {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    color: #f87171;
+    font-weight: 800;
+    text-shadow: 0 0 8px rgba(248, 113, 113, 0.6);
+}

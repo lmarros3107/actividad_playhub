@@ -7,11 +7,14 @@ from .models import Juego
 # Create your views here.
 
 class JuegoListView(ListView):
+    """
+    Vista para listar todos los juegos en el catálogo
+    """
     model = Juego
     template_name = 'juegos/juego_list.html'
     context_object_name = 'juegos'
     ordering = ['fecha_lanzamiento']
-    paginate_by = 5
+    paginate_by = 10
 
 class JuegoDetailView(DetailView):
     model = Juego

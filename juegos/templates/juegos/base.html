@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+
+<meta charset="utf-8">
+
+<title>{% block title %}Juegos{% endblock %}</title>
+
+<link rel="stylesheet" href="{% static 'juegos/css/styles.css' %}">
+</head>
+<body>
+
+<nav class="nav">
+
+<div class="container">
+
+{% if juego %}
+    <a class="brand" href="{% url 'juegos:juego_details' juego.pk %}">Detalles de los Juegos</a>
+{% else %}
+    <a class="brand" href="{% url 'juegos:juego_list' %}">Lista de Juegos</a>
+{% endif %}
+
+<div class="actions">
+
+<a class="btn primary" href="{% url 'juegos:juego_create' %}">Nuevo juego</a>
+
+</div>
+
+</div>
+</nav>
+
+<main class="container">
+    {% if messages %}
+
+<ul class="messages">
+        {% for message in messages %}
+
+<li>{{ message }}</li>
+        {% endfor %}
+
+</ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

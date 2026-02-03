@@ -1,0 +1,11 @@
+{% extends "resenas/base.html" %}
+{% block title %}Detalles{% endblock %}
+
+{% block content %}
+<h1>Detalles de la reseña</h1>
+<p><strong>Usuario: </strong>{{ resena.usuario_username }}</p>
+<p><strong>Juego: </strong>{{ resena.juego_titulo }}</p>
+<p><strong>Puntuación: </strong>{{ resena.puntuacion }}</p>
+<p><strong>Comentario: </strong>{{ resena.comentario }}</p>
+<p><strong>Fecha de publicación: </strong>{{ resena.fecha }}</p>
+{% endblock %}

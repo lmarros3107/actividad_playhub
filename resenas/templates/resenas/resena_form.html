@@ -1,0 +1,30 @@
+{% extends "resenas/base.html" %}
+{% block title %}Formulario{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if modo == "crear" %}
+    
+<h2>Crear reseña</h2>
+    {% else %}
+    
+<h2>Editar reseña: {{ resena.usuario_username }} — {{ resena.juego_titulo }}</h2>
+    {% endif %}
+
+
+<form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        
+<div class="actions">
+            
+<button class="btn primary" type="submit">Guardar</button>
+            
+<a class="btn" href="{% url 'resenas:resena_list' %}">Volver</a>
+        
+</div>
+    
+</form>
+</div>
+{% endblock %}

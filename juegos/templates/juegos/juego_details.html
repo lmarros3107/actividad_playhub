@@ -1,0 +1,10 @@
+{% extends "juegos/base.html" %}
+{% block title %}Detalles{% endblock %}
+
+{% block content %}
+<h1>Detalles del Juego</h1>
+<p><strong>Titulo: </strong>{{ juego.titulo }}</p>
+<p><strong>Plataforma: </strong>{{ juego.plataforma }}</p>
+<p><strong>Precio: </strong>{{ juego.precio }}</p>
+<p><strong>Fecha de lanzamiento: </strong>{{ juego.fecha_lanzamiento }}</p>
+{% endblock %}

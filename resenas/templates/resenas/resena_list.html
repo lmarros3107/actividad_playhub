@@ -1,0 +1,42 @@
+{% extends "resenas/base.html" %}
+{% block title %}Listado{% endblock %}
+
+{% block content %}
+<div class="card">
+
+<h2>Listado de reseñas</h2>
+
+<p class="muted">Crear, editar y borrar reseñas.</p>
+
+
+<ul class="list">
+        {% for resena in resenas %}
+
+<li>
+
+<div>
+
+<strong>{{ resena.usuario_username }}</strong>
+
+<span class="muted"> — {{ resena.juego_titulo }} — {{ resena.puntuacion }}</span>
+
+</div>
+
+
+<div class="actions">
+
+<a class="btn" href="{% url 'resenas:resena_update' resena.pk %}">Editar</a>
+
+<a class="btn danger" href="{% url 'resenas:resena_delete' resena.pk %}">Borrar</a>
+
+</div>
+
+</li>
+        {% empty %}
+
+<li>No hay reseñas todavía.</li>
+        {% endfor %}
+
+</ul>
+</div>
+{% endblock %}

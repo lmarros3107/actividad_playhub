@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+
+<meta charset="utf-8">
+
+<title>{% block title %}Reseñas{% endblock %}</title>
+
+<link rel="stylesheet" href="{% static 'resenas/css/styles.css' %}">
+</head>
+<body>
+
+<nav class="nav">
+
+<div class="container">
+
+{% if resena %}
+    <a class="brand" href="{% url 'resenas:resena_details' resena.pk %}">Detalles de las reseñas</a>
+{% else %}
+    <a class="brand" href="{% url 'resenas:resena_list' %}">Lista de reseñas</a>
+{% endif %}
+
+<div class="actions">
+    <a class="btn primary" href="{% url 'resenas:resena_create' %}">Nueva reseña</a>
+</div>
+
+
+</div>
+</nav>
+
+<main class="container">
+    {% if messages %}
+
+<ul class="messages">
+        {% for message in messages %}
+
+<li>{{ message }}</li>
+        {% endfor %}
+
+</ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

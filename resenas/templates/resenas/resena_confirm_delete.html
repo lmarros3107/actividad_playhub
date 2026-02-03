@@ -1,0 +1,25 @@
+{% extends "resenas/base.html" %}
+{% block title %}Confirmar borrado{% endblock %}
+
+{% block content %}
+<div class="card">
+    
+<h2>Confirmar borrado</h2>
+    
+<p>¿Seguro que quieres borrar <strong>{{ resena.usuario_username }} — {{ resena.juego_titulo }} </strong>?</p>
+
+    
+<form method="post">
+        {% csrf_token %}
+        
+<div class="actions">
+            
+<button class="btn danger" type="submit">Sí, borrar</button>
+
+<a class="btn" href="{% url 'resenas:resena_list' %}">Cancelar</a>
+        
+</div>
+    
+</form>
+</div>
+{% endblock %}

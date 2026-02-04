@@ -12,6 +12,9 @@ class JuegoForm(forms.ModelForm):
             'plataforma': forms.Select(
                 attrs={'placeholder': 'Seleccione la plataforma del juego'}
             ),
+            'categorias': forms.SelectMultiple(
+                attrs={'placeholder': 'Seleccione las categorías del juego'}
+            ),
         }
     def clean_precio(self):
         precio = self.cleaned_data['precio']
